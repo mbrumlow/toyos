@@ -1,0 +1,38 @@
+# Checked-in workcell recipe: provision the cross toolchain and build the
+# toyos image. Discover with `workcell recipe list`, run with
+# `workcell recipe run toyos:build` (or the agent `recipe` tool).
+version: 1
+name: build
+description: Install the i386 cross toolchain and build the toyos os-image
+tags: [build]
+
+resource:
+  name: toyos
+  image: ubuntu-2404
+  reuse: preferred
+
+source:
+  path: .
+  sync: overlay
+
+steps:
+  - id: install
+    description: Install gcc-multilib, nasm, make, and qemu
+    command:
+      argv: [bash, -lc, "sudo apt-get update && sudo apt-get install -y gcc gcc-multilib nasm make qemu-system-x86"]
+    cache:
+      inputs: none
+    timeout:
+      hard: 20m
+      inactivity: 5m
+
+  - id: build
+    description: Build the bootable os-image
+    command:
+      argv: [bash, -lc, "make clean && make"]
+
+artifacts:
+  - path: os-image
+    destination: artifacts/build/toyos/
+    optional: true
+    when: success

@@ -1,0 +1,57 @@
+# Checked-in workcell recipe: full validation — toolchain, build, and a
+# bounded QEMU boot test asserting the kernel reaches its heap demo.
+# Run with `workcell recipe run toyos:validate` (or the agent `recipe` tool);
+# a failed step leaves the toyos VM up for diagnosis and re-running resumes
+# from the failed step.
+version: 1
+name: validate
+description: Build toyos and verify the kernel boots in QEMU (bounded, asserted)
+tags: [ci, validation, boot]
+
+parameters:
+  memory:
+    type: string
+    description: QEMU guest memory for the boot test
+    default: 6411K
+
+resource:
+  name: toyos
+  image: ubuntu-2404
+  reuse: preferred
+
+source:
+  path: .
+  sync: overlay
+
+steps:
+  - id: install
+    description: Install gcc-multilib, nasm, make, and qemu
+    command:
+      argv: [bash, -lc, "sudo apt-get update && sudo apt-get install -y gcc gcc-multilib nasm make qemu-system-x86"]
+    cache:
+      inputs: none
+    timeout:
+      hard: 20m
+      inactivity: 5m
+
+  - id: build
+    description: Build the bootable os-image
+    command:
+      argv: [bash, -lc, "make clean && make"]
+
+  - id: boot
+    description: Boot the image in QEMU and assert the kernel heap demo runs
+    command:
+      argv: [bash, -lc, "qemu-system-i386 -m size=${memory} -serial stdio -cpu 486 -display none os-image"]
+    timeout:
+      hard: 10s
+    success:
+      timeout: pass
+      output_contains: ["Allocated int @"]
+      output_excludes: ["Failed to allocate", "panic", "Disk read error"]
+
+artifacts:
+  - path: os-image
+    destination: artifacts/build/toyos/
+    optional: true
+    when: success
