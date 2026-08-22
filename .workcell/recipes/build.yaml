@@ -30,6 +30,8 @@ steps:
     description: Build the bootable os-image
     command:
       argv: [bash, -lc, "make clean && make"]
+    diagnostics:
+      fail_on: [warning]
 
 artifacts:
   - path: os-image
