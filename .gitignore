@@ -1,0 +1,8 @@
+# Build artifacts
+*.bin
+*.o
+os-image
+
+# Editor/OS noise
+*.swp
+.DS_Store
