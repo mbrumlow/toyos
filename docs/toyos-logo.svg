@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="240" viewBox="0 0 960 240" role="img" aria-label="toyos logo">
+  <defs>
+    <linearGradient id="win" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#151b23"/>
+      <stop offset="1" stop-color="#0a0e14"/>
+    </linearGradient>
+    <linearGradient id="word" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#4ade80"/>
+    </linearGradient>
+    <filter id="neon" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- terminal window -->
+  <rect x="60" y="26" width="840" height="188" rx="18" fill="url(#win)" stroke="#2d333b" stroke-width="1.5"/>
+
+  <!-- traffic lights -->
+  <circle cx="98" cy="50" r="5.5" fill="#ff5f57"/>
+  <circle cx="118" cy="50" r="5.5" fill="#febc2e"/>
+  <circle cx="138" cy="50" r="5.5" fill="#28c840"/>
+
+  <!-- window title -->
+  <text x="480" y="56" text-anchor="middle" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#6e7681" letter-spacing="2">toyos — boot log</text>
+
+  <!-- 386 badge -->
+  <rect x="820" y="38" width="70" height="24" rx="8" fill="#1c2128" stroke="#2d333b"/>
+  <text x="855" y="55" text-anchor="middle" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="bold" fill="#3fb950">386</text>
+
+  <!-- prompt + wordmark -->
+  <text x="120" y="106" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="36" fill="#6e7681">&gt; </text>
+  <text x="163" y="106" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="36" font-weight="bold" fill="url(#word)" filter="url(#neon)" letter-spacing="1">toyos</text>
+
+  <!-- boot line -->
+  <text x="120" y="150" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="20">
+    <tspan fill="#3fb950">[  OK  ]</tspan>
+    <tspan fill="#8b949e">  entering protected mode · 32-bit</tspan>
+  </text>
+
+  <!-- hello line -->
+  <text x="120" y="192" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="22" font-weight="bold" fill="#3fb950">Hello, World!</text>
+  <text x="294" y="192" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="22" fill="#3fb950">▊<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.55;0.55;1" dur="1.1s" repeatCount="indefinite"/></text>
+
+  <!-- circuit traces -->
+  <g stroke="#1f6feb" stroke-width="2" fill="none" opacity="0.35" stroke-linecap="round">
+    <path d="M 700 118 H 740 V 140 H 790"/>
+    <path d="M 722 156 H 770 V 128"/>
+  </g>
+  <g fill="#1f6feb" opacity="0.5">
+    <circle cx="700" cy="118" r="3"/>
+    <circle cx="790" cy="140" r="3"/>
+    <circle cx="722" cy="156" r="3"/>
+    <circle cx="770" cy="128" r="3"/>
+  </g>
+
+  <!-- status bar -->
+  <line x1="120" y1="200" x2="840" y2="200" stroke="#21262d" stroke-width="1"/>
+  <text x="120" y="213" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#6e7681">i386 · protected mode · serial 0x3F8</text>
+  <text x="840" y="213" text-anchor="end" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#6e7681">toyos v0.1.0</text>
+</svg>
