@@ -14,6 +14,8 @@ char *number(int num, char *str, int base, int width, int precision, int flags) 
 	char s[12]; // 12 should be fine for 32bits with all the extras.
 	unsigned int n;
 
+	(void) precision; // precision is not (yet) implemented for numbers
+
 	if(base < 2 || base > 16)
 		return NULL;
 
@@ -23,7 +25,7 @@ char *number(int num, char *str, int base, int width, int precision, int flags) 
 
 	if(num < 0 && base == 10 && flags & SIGN) {
 		neg = 1;
-		n = -num;
+		n = -(unsigned int) num;
 		width--;
 	} else
 		n = (unsigned int) num;
@@ -132,7 +134,7 @@ void vsprintf(char *buf, const char *fmt, va_list args) {
 				flags |= SIGN;
 			case 'u':
 				break;
-			defaut:
+			default:
 				continue;
 		}
 

@@ -1,7 +1,6 @@
 [bits 32]
 
 [global start]
-[extern end]
 [extern main]
 
 start:

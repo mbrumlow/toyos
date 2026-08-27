@@ -25,11 +25,14 @@ void init_heap() {
 
 unsigned int bsf(unsigned int n) {
 	unsigned int result;
-	__asm__("bsf %%dx, %%ax" : "=a" (result) : "d" (n));
+	__asm__("bsf %1, %0" : "=r" (result) : "r" (n));
 	return result;
 }
 
 unsigned int nextPower2(unsigned int n)  {
+
+	if(n == 0)
+		return 1;
 
 	n--;
 	n |= n >> 1;
@@ -47,10 +50,10 @@ void *kmalloc(int size) {
 
 	alloc_header *ah;
 	void *ptr, *heap;
-	int sz = nextPower2(size);
+	unsigned int sz = nextPower2(size);
 	int idx = bsf(sz);
 
-	kprintf("kmalloc: size: %d\n", size);
+	kprintf("kmalloc: size: %u\n", (unsigned int) size);
 
 	if(slab[idx]) {
 		ah = slab[idx];
@@ -68,7 +71,7 @@ void *kmalloc(int size) {
 
 	// allocate the pages required to satisfy this heap.
 	heap = (void *) ((unsigned int) heap_top & 0xFFFFF000) + 0x1000;
-	while(size + sizeof(ah) > heap - heap_top) {
+	while((unsigned int) size + sizeof(alloc_header) > (unsigned int) ((char *) heap - (char *) heap_top)) {
 		void *frame = alloc_frame();
 		// TODO check for failure (alloc_frame() does not support this yet).
 		kmap(frame, heap);
@@ -157,11 +160,11 @@ void kfree(void *ptr) {
 
 	alloc_header *ah = ptr - sizeof(alloc_header);
 	unsigned int idx = ((unsigned int)ah->size) & 0x0000007F;
-	unsigned int size = 1 << idx;
+	unsigned int size = 1u << idx;
 	unsigned int start = ((unsigned int) ptr) - sizeof(alloc_header);
-	unsigned int end = ((unsigned int )ptr + size) & 0xFFFFF000;
+	unsigned int end = ((unsigned int )ptr + size - 1) & 0xFFFFF000;
 
-	kprintf("kfree: ptr: %p, size: %d => %p | heap_top: %p\n",
+	kprintf("kfree: ptr: %p, size: %u => %p | heap_top: %p\n",
 			ptr, size, ptr + size, heap_top);
 
 	while(ptr + size == heap_top) {
@@ -196,8 +199,10 @@ void kfree(void *ptr) {
 		// prep everything for top of loop based off prev.
 		ptr = prev;
 		ah = ptr - sizeof(alloc_header);
+		idx = ((unsigned int)ah->size) & 0x0000007F;
+		size = 1u << idx;
 		start = (unsigned int)ptr - sizeof(alloc_header);
-		end = (((unsigned int )ptr + size) & 0xFFFFF000);
+		end = (((unsigned int )ptr + size - 1) & 0xFFFFF000);
 
 		if(ah->size & 0x80) {
 			kprintf("kfree: found slab to free @ %p\n", prev);
@@ -210,7 +215,7 @@ void kfree(void *ptr) {
 		return;
 	}
 
-	kprintf("kfree: caching slab %p/%p, size: %d\n", ah,ptr, size);
+	kprintf("kfree: caching slab %p/%p, size: %u\n", ah,ptr, size);
 
 	ah->size = ah->size | 0x80;
 	add_slab(idx, ah);

@@ -32,7 +32,7 @@ unsigned int map_range(unsigned int top,
 		unsigned int physaddr,
 		unsigned int count)  {
 
-	for(int i = 0; i < count; i++) {
+	for(unsigned int i = 0; i < count; i++) {
 
 		unsigned int pdindex = (unsigned int)virtaddr >> 22;
 		unsigned int ptindex = (unsigned int)virtaddr >> 12 & 0x03FF;

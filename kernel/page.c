@@ -4,10 +4,7 @@
 #include <memory.h>
 #include <print.h>
 
-extern unsigned int end;
-
 static unsigned int *_page_directory = 0;
-static unsigned int _end = (unsigned int) &end;
 
 void map_page(unsigned int *page_directory, void *physaddr, void *virtaddr, unsigned int flags);
 void unmap_page(unsigned int *page_directory, void *virtaddr);
